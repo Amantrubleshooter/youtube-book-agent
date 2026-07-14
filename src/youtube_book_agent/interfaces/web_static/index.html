@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand">Book Video Studio</p>
+      <h1>Turn a book into a YouTube summary</h1>
+      <p class="lede">Upload a PDF or title. Chapters are narrated in audiobook style. Script progress saves after each batch so free-API limits can resume tomorrow. Choose save locally, upload full, or upload as parts.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="new-job">
+        <h2 id="new-job">New job</h2>
+        <form id="job-form">
+          <fieldset class="source-toggle">
+            <legend>Source</legend>
+            <label><input type="radio" name="source_type" value="title" checked /> Book title</label>
+            <label><input type="radio" name="source_type" value="pdf" /> PDF upload</label>
+          </fieldset>
+
+          <label class="field" id="title-field">
+            <span>Book title</span>
+            <input type="text" name="title" placeholder="e.g. Atomic Habits" />
+          </label>
+
+          <label class="field" id="pdf-field" hidden>
+            <span>PDF file</span>
+            <input type="file" name="pdf" accept=".pdf,application/pdf" />
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Summary language</span>
+              <select name="language" id="language-select">
+                <option value="english">English</option>
+                <option value="hindi">Hindi</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Length (minutes)</span>
+              <select name="target_minutes" id="minutes-select">
+                <option value="4">4 min → aim 4–6</option>
+                <option value="6" selected>6 min → aim 6–8</option>
+                <option value="8">8 min → aim 8–10</option>
+                <option value="10">10 min → aim 10–12</option>
+                <option value="12">12 min → aim 12–14</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>LLM provider</span>
+              <select name="llm_provider" id="provider-select"></select>
+            </label>
+            <label class="field">
+              <span>Model</span>
+              <select name="llm_model" id="model-select"></select>
+            </label>
+          </div>
+          <p class="hint" id="provider-hint">Add free API keys in .env (Groq recommended when Gemini hits limits).</p>
+
+          <div class="row">
+            <label class="field">
+              <span>Voice</span>
+              <select name="voice" id="voice-select"></select>
+            </label>
+            <label class="field">
+              <span>Speech speed</span>
+              <select name="speed">
+                <option value="slow">Slow (audiobook calm)</option>
+                <option value="normal" selected>Normal (YouTube audiobook)</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint" id="voice-hint">Choose an English voice for English summaries, Hindi voice for Hindi.</p>
+
+          <label class="field">
+            <span>Background image (optional)</span>
+            <input type="file" name="background" accept=".jpg,.jpeg,.png,.webp,image/*" />
+          </label>
+
+          <label class="field">
+            <span>When video is ready</span>
+            <select name="upload_mode" id="upload-mode-select">
+              <option value="local" selected>Save locally — upload later from UI</option>
+              <option value="full">Upload full video when done</option>
+              <option value="parts">Cut into parts + upload as YouTube series</option>
+            </select>
+          </label>
+          <p class="hint">Long books can fail mid-script on free LLM quotas. Progress is saved; Continue resumes remaining chapters. Prefer “Save locally”, then Upload when ready.</p>
+
+          <button type="submit" class="primary" id="start-btn">Start job</button>
+          <p class="form-error" id="form-error" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="job-status">
+        <div class="panel-head">
+          <h2 id="job-status">Job status</h2>
+          <button type="button" class="ghost" id="refresh-btn">Refresh</button>
+        </div>
+        <div id="active-job" class="empty">No active job yet. Start one on the left.</div>
+        <div id="job-list" class="job-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

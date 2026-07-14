@@ -1,0 +1,60 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Environment & secrets
+.env
+.env.local
+secrets/
+*.pem
+client_secret*.json
+token.json
+credentials.json
+
+# Runtime data
+data/
+logs/
+*.db
+*.sqlite3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Media artifacts (generated)
+*.mp3
+*.wav
+*.mp4
+*.srt
+*.vtt
+
+# Piper voice models (download separately — see README)
+models/*.onnx
+models/*.onnx.json
+models/piper/
